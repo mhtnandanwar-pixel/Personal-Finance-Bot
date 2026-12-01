@@ -1,0 +1,6 @@
+bin/
+data/
+data_test_tmp/
+*.o
+*.obj
+.DS_Store
