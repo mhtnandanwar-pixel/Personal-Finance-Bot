@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinC AI — Personal Finance Advisor (C Core Engine)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">C</div>
+        <div>
+          <h1>FinC AI <span class="subtitle">Personal Finance Advisor Bot</span></h1>
+          <div class="engine-badge" id="engineStatus">
+            <span class="dot"></span>
+            <span id="engineStatusText">Connecting to C99 Core Engine...</span>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill" id="activeMonthPill">Month: --</span>
+        <button class="btn btn-ghost" id="btnResetDemo" title="Reset sample dataset">Reset Demo</button>
+      </div>
+    </header>
+
+    <!-- KPI Summary Row -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Financial Health Score</span>
+          <span class="grade-badge" id="kpiGrade">--</span>
+        </div>
+        <div class="kpi-score-row">
+          <svg class="score-ring" viewBox="0 0 80 80">
+            <circle class="ring-bg" cx="40" cy="40" r="32" />
+            <circle class="ring-fg" id="scoreRingFg" cx="40" cy="40" r="32" />
+          </svg>
+          <div>
+            <div class="kpi-value" id="kpiScore">--<span class="kpi-unit">/100</span></div>
+            <div class="kpi-sub" id="kpiAdviceSummary">Analyzing...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Income &amp; Savings Rate</span>
+          <span class="badge-soft" id="kpiSavingsRate">--%</span>
+        </div>
+        <div class="kpi-value" id="kpiIncome">₹0</div>
+        <div class="kpi-sub">
+          Spent: <strong id="kpiExpenses">₹0</strong> &bull;
+          Free Surplus: <strong id="kpiSurplus">₹0</strong>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">50 / 30 / 20 Rule Audit</span>
+          <span class="badge-soft" id="kpiEmergency">Runway: --m</span>
+        </div>
+        <div class="rule-bar" id="ruleBar">
+          <div class="rule-seg seg-needs" id="segNeeds" style="width:50%"></div>
+          <div class="rule-seg seg-wants" id="segWants" style="width:30%"></div>
+          <div class="rule-seg seg-savings" id="segSavings" style="width:20%"></div>
+        </div>
+        <div class="rule-legend">
+          <span><i class="swatch seg-needs"></i>Needs <b id="pctNeeds">0%</b></span>
+          <span><i class="swatch seg-wants"></i>Wants <b id="pctWants">0%</b></span>
+          <span><i class="swatch seg-savings"></i>Savings <b id="pctSavings">0%</b></span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">OLS Regression Forecast</span>
+          <span class="badge-soft" id="kpiR2">R² = --</span>
+        </div>
+        <div class="kpi-value" id="kpiForecast">₹0</div>
+        <div class="kpi-sub" id="kpiTrendSub">Next month projected spend</div>
+      </div>
+    </section>
+
+    <!-- Main Split Workspace -->
+    <main class="workspace">
+      <!-- Left Main Content -->
+      <section class="main-panel">
+        <nav class="tabs" role="tablist">
+          <button class="tab active" data-tab="overview">Overview &amp; ML Insights</button>
+          <button class="tab" data-tab="transactions">Transactions &amp; Naive Bayes</button>
+          <button class="tab" data-tab="goals">Goals, SIP &amp; EMI</button>
+          <button class="tab" data-tab="profile">Profile &amp; Budgets</button>
+        </nav>
+
+        <!-- TAB 1: Overview -->
+        <div class="tab-content active" id="tab-overview">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h3>OLS Linear Regression Expense Forecast</h3>
+                <span class="mono-tag" id="regFormulaTag">y = mx + b</span>
+              </div>
+              <div id="forecastChartWrap" class="chart-wrap"></div>
+              <div class="forecast-footer" id="forecastFooter"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Z-Score Anomaly Detector</h3>
+                <span class="mono-tag">Threshold: z &ge; 1.60</span>
+              </div>
+              <div id="anomalyList" class="anomaly-list"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Category Spending vs Monthly Budgets</h3>
+              <span class="mono-tag" id="budgetMonthTag">Current Month</span>
+            </div>
+            <div id="categoryBars" class="category-bars"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Transactions -->
+        <div class="tab-content" id="tab-transactions">
+          <div class="card">
+            <div class="card-head">
+              <h3>Log Transaction (Live C Naive Bayes Classifier)</h3>
+              <span class="mono-tag" id="nbPreviewTag">Type a description for AI prediction</span>
+            </div>
+            <form id="txForm" class="tx-form">
+              <div class="form-row">
+                <label>
+                  Date
+                  <input type="date" id="txDate" required />
+                </label>
+                <label>
+                  Type
+                  <select id="txType">
+                    <option value="0">Expense</option>
+                    <option value="1">Income</option>
+                  </select>
+                </label>
+                <label class="grow">
+                  Description
+                  <input type="text" id="txDesc" placeholder="e.g., Swiggy biryani, Uber cab, WiFi bill..." required />
+                </label>
+                <label>
+                  Amount (₹)
+                  <input type="number" id="txAmount" min="1" step="0.01" placeholder="450" required />
+                </label>
+                <label>
+                  Category
+                  <select id="txCategory">
+                    <option value="auto">Auto (AI Naive Bayes)</option>
+                  </select>
+                </label>
+                <button type="submit" class="btn btn-primary align-end">Add</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Transaction History</h3>
+              <input type="search" id="txSearch" class="search-input" placeholder="Filter description or category..." />
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th class="num">Amount</th>
+                    <th>AI Conf.</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="txTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Goals & EMI -->
+        <div class="tab-content" id="tab-goals">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h3>Add Financial Goal (SIP Planner)</h3>
+                <span class="mono-tag" id="goalReturnTag">Expected Return: --%</span>
+              </div>
+              <form id="goalForm" class="stack-form">
+                <label>Goal Name
+                  <input type="text" id="goalName" placeholder="e.g., GPU Laptop, Gate Coaching, Bike" required />
+                </label>
+                <div class="form-row">
+                  <label>Target Amount (₹)
+                    <input type="number" id="goalTarget" min="100" step="100" placeholder="60000" required />
+                  </label>
+                  <label>Already Saved (₹)
+                    <input type="number" id="goalSaved" min="0" step="100" value="0" />
+                  </label>
+                  <label>Months
+                    <input type="number" id="goalMonths" min="1" max="360" value="12" required />
+                  </label>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Goal &amp; Calculate SIP</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Loan / EMI Calculator (C Math Engine)</h3>
+                <span class="mono-tag">Amortized Formula</span>
+              </div>
+              <form id="emiForm" class="stack-form">
+                <div class="form-row">
+                  <label>Principal (₹)
+                    <input type="number" id="emiPrincipal" value="100000" min="1000" step="1000" required />
+                  </label>
+                  <label>Annual Rate (%)
+                    <input type="number" id="emiRate" value="10.5" min="0" max="50" step="0.1" required />
+                  </label>
+                  <label>Tenure (Months)
+                    <input type="number" id="emiMonths" value="24" min="1" max="360" required />
+                  </label>
+                </div>
+                <button type="submit" class="btn btn-secondary">Compute EMI in C</button>
+              </form>
+              <div class="emi-result" id="emiResult">
+                Click "Compute EMI in C" to calculate monthly installment &amp; total interest.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Active Goals &amp; Monthly SIP Feasibility</h3>
+              <span class="mono-tag" id="goalCapacityTag">Monthly Capacity: ₹0</span>
+            </div>
+            <div id="goalsGrid" class="goals-grid"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Profile & Budgets -->
+        <div class="tab-content" id="tab-profile">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h3>User Financial Profile</h3>
+                <span class="mono-tag">Persisted in data/profile.dat</span>
+              </div>
+              <form id="profileForm" class="stack-form">
+                <label>Name
+                  <input type="text" id="profName" required />
+                </label>
+                <div class="form-row">
+                  <label>Monthly Income (₹)
+                    <input type="number" id="profIncome" min="1" step="100" required />
+                  </label>
+                  <label>Savings Target (₹)
+                    <input type="number" id="profSavings" min="0" step="100" required />
+                  </label>
+                </div>
+                <div class="form-row">
+                  <label>Emergency Fund (₹)
+                    <input type="number" id="profEmergency" min="0" step="500" required />
+                  </label>
+                  <label>Monthly Debt EMI (₹)
+                    <input type="number" id="profEmi" min="0" step="100" required />
+                  </label>
+                </div>
+                <label>Risk Appetite (affects SIP Return &amp; Asset Mix)
+                  <select id="profRisk">
+                    <option value="0">Conservative (7.0% p.a. — Debt Heavy)</option>
+                    <option value="1">Moderate (11.5% p.a. — Balanced Index)</option>
+                    <option value="2">Aggressive (14.5% p.a. — Equity Heavy)</option>
+                  </select>
+                </label>
+                <button type="submit" class="btn btn-primary">Save Profile to C Core</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Category Monthly Budgets</h3>
+                <span class="mono-tag">Click Save per row</span>
+              </div>
+              <div id="budgetEditor" class="budget-editor"></div>
+            </div>
+          </div>
+
+          <div class="card arch-card">
+            <div class="card-head">
+              <h3>System Architecture (100% C Core Foundation)</h3>
+              <span class="mono-tag">2nd Year AI &amp; ML Project</span>
+            </div>
+            <div class="arch-grid">
+              <div>
+                <h4>C99 Core Modules (<code>src/</code>)</h4>
+                <ul>
+                  <li><b>Naive Bayes Classifier</b> (<code>ai_engine.c</code>): Multinomial NB with Laplace smoothing &amp; online incremental learning from user history.</li>
+                  <li><b>OLS Linear Regression</b> (<code>ai_engine.c</code>): Fits monthly expenditure trend, calculates R², and forecasts next 3 months.</li>
+                  <li><b>Z-Score Anomaly Detector</b> (<code>ai_engine.c</code>): Computes per-category mean &amp; sample std-dev; flags spikes with z &ge; 1.60.</li>
+                  <li><b>NLP Advisor Bot</b> (<code>advisor_bot.c</code>): Intent scoring + numeric entity extraction + live action execution.</li>
+                  <li><b>CSV/DAT Persistence</b> (<code>finance_db.c</code>): Dynamic arrays + disk storage.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>IPC Bridge &amp; GUI</h4>
+                <ul>
+                  <li><code>finance_core.exe --server</code> runs a persistent stdin/stdout JSON-line IPC loop.</li>
+                  <li><code>finance_core.exe</code> (without flags) launches the pure C interactive console chatbot &amp; menu.</li>
+                  <li><code>finance_core.exe --test</code> executes the built-in C unit test suite.</li>
+                  <li>Zero external C libraries or heavy GUI frameworks required.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: AI Chatbot -->
+      <aside class="chat-panel">
+        <div class="chat-header">
+          <div>
+            <h3>AI Advisor Bot</h3>
+            <span class="chat-sub">Powered by C NLP &amp; ML Engine</span>
+          </div>
+          <span class="mono-tag">C99 IPC</span>
+        </div>
+
+        <div class="chat-messages" id="chatMessages"></div>
+
+        <div class="quick-chips" id="quickChips">
+          <button type="button" class="chip" data-msg="how is my financial health">Health Score</button>
+          <button type="button" class="chip" data-msg="forecast next month">Forecast</button>
+          <button type="button" class="chip" data-msg="check anomalies">Anomalies</button>
+          <button type="button" class="chip" data-msg="investment advice">SIP Advice</button>
+          <button type="button" class="chip" data-msg="spent 390 on swiggy dinner">Log Swiggy ₹390</button>
+          <button type="button" class="chip" data-msg="can i afford 50000 laptop in 10 months">Afford ₹50k?</button>
+        </div>
+
+        <form id="chatForm" class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="Ask advisor or type 'spent 250 on coffee'..." autocomplete="off" required />
+          <button type="submit" class="btn btn-primary">Send</button>
+        </form>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

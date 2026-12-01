@@ -1,0 +1,34 @@
+id|date|type|category|amount|description|ai_confidence
+1|2026-09-01|1|9|30000.00|Monthly internship & allowance|1.0000
+2|2026-09-03|0|1|8000.00|Hostel room rent|1.0000
+3|2026-09-07|0|0|1850.00|Mess & weekly groceries|0.9600
+4|2026-09-12|0|3|1150.00|WiFi broadband and mobile recharge|0.9500
+5|2026-09-16|0|2|1200.00|Metro card recharge and bus pass|0.9400
+6|2026-09-21|0|7|1400.00|Data structures textbook|0.9200
+7|2026-09-25|0|4|850.00|Movie tickets and snacks|0.9100
+8|2026-09-27|0|8|5000.00|Nifty 50 index mutual fund SIP|0.9800
+9|2026-10-01|1|9|32000.00|Monthly stipend and tutoring|1.0000
+10|2026-10-02|0|1|8000.00|Hostel room rent|1.0000
+11|2026-10-06|0|0|2300.00|Groceries and Swiggy dinner|0.9500
+12|2026-10-10|0|3|1300.00|Electricity and WiFi bill|0.9600
+13|2026-10-14|0|2|1450.00|Uber cab and metro commute|0.9400
+14|2026-10-19|0|5|1900.00|Amazon wireless mouse and shirt|0.9000
+15|2026-10-24|0|6|650.00|Pharmacy vitamins and checkup|0.9300
+16|2026-10-27|0|8|5500.00|Monthly index SIP deposit|0.9800
+17|2026-11-01|1|9|32000.00|Monthly stipend|1.0000
+18|2026-11-03|0|1|8500.00|PG room rent & maintenance|1.0000
+19|2026-11-07|0|0|2800.00|Zomato orders and cafe coffee|0.9400
+20|2026-11-11|0|3|1450.00|Electricity and mobile postpaid bill|0.9500
+21|2026-11-15|0|2|1650.00|Fuel and Ola rides to campus|0.9300
+22|2026-11-18|0|4|1400.00|Netflix subscription and gaming|0.9400
+23|2026-11-22|0|7|1600.00|Machine learning online course|0.9500
+24|2026-11-26|0|8|5500.00|Mutual fund SIP|0.9800
+25|2026-12-01|1|9|32000.00|Monthly stipend|1.0000
+26|2026-12-02|0|1|8500.00|PG room rent|1.0000
+27|2026-12-04|0|0|1950.00|Weekly groceries and lunch|0.9500
+28|2026-12-05|0|0|4800.00|Birthday group dinner party at restaurant|0.9100
+29|2026-12-08|0|3|1520.00|Broadband WiFi and electricity bill|0.9600
+30|2026-12-10|0|2|1400.00|Metro pass and auto commute|0.9400
+31|2026-12-12|0|5|2950.00|Flipkart sneakers and headphones|0.9200
+32|2026-12-14|0|4|1100.00|Weekend movie and Spotify|0.9300
+33|2026-12-15|0|8|6000.00|Monthly SIP investment|0.9900
